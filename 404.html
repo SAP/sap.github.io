@@ -65,10 +65,10 @@
     }
 
     // Redirect for sap.github.io/open-resource-discovery to the dedicated open-resource-discovery org
-    if (window.location.href.startsWith("https://sap.github.io/open-resource-discovery")) {
-        var newLocation = "https://open-resource-discovery.github.io/specification";
-        var pathname = window.location.pathname.replace("/open-resource-discovery", "");
-        window.location.replace(newLocation + pathname);
+    if (/^https:\/\/sap\.github\.io\/open-resource-discovery(?=\/|[?#]|$)/i.test(window.location.href)) {
+        var newLocation = "https://open-resource-discovery.org";
+        var pathname = window.location.pathname.replace(/^\/open-resource-discovery(?=\/|$)/i, "");
+        window.location.replace(newLocation + pathname + window.location.search + window.location.hash);
     }
     
   </script>
